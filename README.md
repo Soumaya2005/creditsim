@@ -26,3 +26,14 @@ Scrum, sprints de 2 semaines.
 ## Lancement
 
 À compléter au sprint 1 (prérequis, base de données, commandes).
+## Technologies utilisées
+
+| Domaine | Technologie |
+|---|---|
+| Langage | Java 21 |
+| Framework backend | Spring Boot (Spring Web, Spring Data JPA) |
+| Sécurité | Spring Security, JWT |
+| Base de données | MySQL ou PostgreSQL (à confirmer) |
+| Gestion de projet | Scrum, Jira |
+| Versionnement | Git, GitHub |
+| Documentation |  LaTeX |
