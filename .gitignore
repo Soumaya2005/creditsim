@@ -1,0 +1,19 @@
+# Java / Maven / Gradle
+target/
+build/
+*.class
+*.jar
+# IDE
+.idea/
+.vscode/
+*.iml
+# Node / Angular
+node_modules/
+dist/
+.angular/
+# Secrets et config locale
+application-local.properties
+.env
+# OS
+.DS_Store
+Thumbs.db
