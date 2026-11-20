@@ -19,7 +19,7 @@ Scrum, sprints de 2 semaines.
 
 ## Branches et commits
 
-- `main` : version stable ; `develop` : intégration ; `feature/USx-nom` : une branche par user story
+- `main` : version stable ; `develop` : intégration 
 - Merge vers `develop` par pull request relue par l'autre membre
 - Commits : `feat(scoring): ...`, `fix: ...`, `docs: ...`, `test: ...`
 
