@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Espace Admin - CreditSim</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+        <span class="navbar-brand">💳 CreditSim - Espace Admin</span>
+        <a href="/logout" class="btn btn-outline-light btn-sm">Déconnexion</a>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <h2>Tableau de bord Administrateur</h2>
+    <p class="text-muted">Bienvenue dans votre espace de gestion globale.</p>
+
+    <div class="row mt-4">
+        <!-- Gestion des utilisateurs -->
+        <div class="col-md-6 mb-4">
+            <div class="card shadow h-100">
+                <div class="card-header bg-primary text-white">Gestion des Utilisateurs</div>
+                <div class="card-body">
+                    <table class="table table-sm table-hover">
+                        <thead>
+                        <tr><th>Nom</th><th>Email</th><th>Rôle</th></tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="user : ${utilisateurs}">
+                            <td th:text="${user.nom}">Nom</td>
+                            <td th:text="${user.email}">Email</td>
+                            <td>
+                                        <span class="badge"
+                                              th:classappend="${user.role.name() == 'ADMIN' ? 'bg-danger' : (user.role.name() == 'GESTIONNAIRE' ? 'bg-warning text-dark' : 'bg-success')}"
+                                              th:text="${user.role}">Rôle</span>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toutes les demandes -->
+        <div class="col-md-6 mb-4">
+            <div class="card shadow h-100">
+                <div class="card-header bg-success text-white">Toutes les Demandes</div>
+                <div class="card-body">
+                    <ul class="list-group">
+                        <li class="list-group-item d-flex justify-content-between align-items-center" th:each="demande : ${demandes}">
+                            <div>
+                                Demande de <strong th:text="${demande.client.nom}">Client</strong>
+                                - <span th:text="${demande.montant}">0</span> DH
+                            </div>
+                            <span class="badge bg-secondary" th:text="${demande.statut}">Statut</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

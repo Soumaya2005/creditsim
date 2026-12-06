@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Espace Client - CreditSim</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <span class="navbar-brand">💳 CreditSim - Espace Client</span>
+        <div class="ms-auto">
+            <span class="navbar-text text-white me-3">Connecté en tant que : <span th:text="${#authentication.name}"></span></span>
+            <a href="/logout" class="btn btn-outline-danger btn-sm">Déconnexion</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <!-- Cartes de navigation -->
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card shadow h-100 border-primary">
+                <div class="card-body text-center p-5">
+                    <h4 class="card-title text-primary">📝 Nouvelle Demande</h4>
+                    <p class="card-text text-muted">Simulez un nouveau prêt et obtenez une analyse IA immédiate.</p>
+                    <a href="/client/nouvelle-demande" class="btn btn-primary mt-3">Faire une demande</a>
+                </div>
+            </div>
+        </div>
+        <!-- Carte : Mes Demandes (Maintenant fonctionnelle) -->
+        <div class="col-md-6 mb-4">
+            <div class="card shadow h-100 border-success">
+                <div class="card-body text-center p-5">
+                    <h4 class="card-title text-success">📂 Mes Demandes</h4>
+                    <p class="card-text text-muted">Consultez l'historique et le statut de vos demandes de crédit ci-dessous.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tableau de l'historique -->
+    <div class="card shadow mt-4">
+        <div class="card-header bg-white">
+            <h5 class="mb-0">Historique de mes demandes</h5>
+        </div>
+        <div class="card-body">
+            <div th:if="${#lists.isEmpty(demandes)}" class="alert alert-info">
+                Vous n'avez pas encore soumis de demande de crédit.
+            </div>
+
+            <table class="table table-hover align-middle" th:if="${!#lists.isEmpty(demandes)}">
+                <thead class="table-light">
+                <tr>
+                    <th>Date</th>
+                    <th>Montant</th>
+                    <th>Durée</th>
+                    <th>Statut</th>
+                    <th>Motif / Analyse</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="demande : ${demandes}">
+                    <td th:text="${#temporals.format(demande.dateSoumission, 'dd/MM/yyyy HH:mm')}">01/01/2026</td>
+                    <td th:text="${#numbers.formatDecimal(demande.montant, 1, 'COMMA', 0, 'POINT')} + ' DH'">10000 DH</td>
+                    <td th:text="${demande.dureeMois} + ' mois'">24 mois</td>
+                    <td>
+                        <!-- Badge coloré selon le statut -->
+                        <span class="badge"
+                              th:classappend="${demande.statut.name() == 'ACCEPTEE' ? 'bg-success' : (demande.statut.name() == 'REFUSEE' ? 'bg-danger' : 'bg-warning text-dark')}"
+                              th:text="${demande.statut}">EN_ETUDE</span>
+                    </td>
+                    <td style="max-width: 300px;">
+                        <!-- Affiche le motif donné par le gestionnaire ou l'IA -->
+                        <small class="text-muted" th:text="${demande.motifDecision}">En attente...</small>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

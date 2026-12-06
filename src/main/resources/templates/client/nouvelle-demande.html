@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Nouvelle Demande - CreditSim</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4>Formulaire de demande de crédit</h4>
+        </div>
+        <div class="card-body">
+            <form th:action="@{/client/soumettre}" method="post" th:object="${demande}">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Montant du prêt (DH)</label>
+                        <input type="number" th:field="*{montant}" class="form-control" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Durée (en mois)</label>
+                        <input type="number" th:field="*{dureeMois}" class="form-control" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Revenus mensuels (DH)</label>
+                        <input type="number" th:field="*{revenusMensuels}" class="form-control" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Charges mensuelles (DH)</label>
+                        <input type="number" th:field="*{chargesMensuelles}" class="form-control" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Âge</label>
+                        <input type="number" th:field="*{age}" class="form-control" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Situation professionnelle</label>
+                        <select th:field="*{situationPro}" class="form-select" required>
+                            <option value="CDI">CDI</option>
+                            <option value="CDD">CDD</option>
+                            <option value="Indépendant">Indépendant</option>
+                            <option value="Sans emploi">Sans emploi</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-success w-100 mt-3">Soumettre pour analyse IA</button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>
