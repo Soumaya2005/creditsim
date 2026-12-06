@@ -1,29 +1,30 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
+    <meta charset="UTF-8">
     <title>Demande envoyée - CreditSim</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #f4f7f6; display: flex; align-items: center; min-height: 100vh; }
+        .confirm-card { border: none; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); max-width: 600px; margin: auto; }
+    </style>
 </head>
-<body class="bg-light">
-<div class="container mt-5">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card shadow text-center">
-                <div class="card-body p-5">
-                    <i class="bi bi-hourglass-split text-warning" style="font-size: 4rem;"></i>
-                    <h2 class="mt-4">Demande bien reçue !</h2>
-                    <p class="lead mt-3">
-                        Votre demande de crédit a été enregistrée avec succès et est en cours d'analyse.
-                    </p>
-                    <div class="alert alert-info mt-4">
-                        <i class="bi bi-robot me-2"></i>
-                        <strong>L'analyse par Intelligence Artificielle est en cours.</strong><br>
-                        Veuillez patienter, un conseiller va examiner votre dossier et vous recevrez une réponse prochainement.
-                    </div>
-                    <a href="/client/dashboard" class="btn btn-primary mt-3">Retour au tableau de bord</a>
-                </div>
-            </div>
+<body>
+<div class="container">
+    <div class="card confirm-card text-center p-5">
+        <i class="bi bi-hourglass-split text-warning mb-4" style="font-size: 5rem;"></i>
+        <h2 class="fw-bold mb-3">Demande bien reçue !</h2>
+        <p class="text-muted mb-4">Votre dossier est enregistré avec succès dans notre système.</p>
+
+        <div class="alert alert-info border-0 bg-light p-4 rounded-3 text-start">
+            <h6 class="fw-bold text-primary mb-2"><i class="bi bi-robot me-2"></i>Analyse en cours</h6>
+            <p class="mb-0 small">Notre Intelligence Artificielle analyse actuellement votre profil. Un gestionnaire examinera ensuite votre dossier pour une validation finale. Vous pouvez suivre l'état de votre demande sur votre tableau de bord.</p>
+        </div>
+
+        <div class="mt-4">
+            <a href="/client/dashboard" class="btn btn-primary px-5 py-2 fw-semibold">Retour au tableau de bord</a>
         </div>
     </div>
 </div>
