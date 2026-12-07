@@ -1,0 +1,48 @@
+# Lancement complet de CreditSim :   docker compose up --build
+# Puis ouvrir http://localhost:4200
+
+services:
+  backend:
+    build: ./backend
+    image: creditsim-backend
+    restart: unless-stopped
+    environment:
+      # Console H2 désactivée dans le conteneur (elle serait accessible sans mot de passe)
+      SPRING_H2_CONSOLE_ENABLED: "false"
+      # Ollama installé sur ta machine (Docker Desktop) ; voir le profil "ia" ci-dessous pour Ollama dans Docker
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - creditsim-data:/app/data
+    healthcheck:
+      # Teste simplement que le port 8080 accepte les connexions
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/8080' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  frontend:
+    build: ./frontend
+    image: creditsim-frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-4200}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  # Optionnel : Ollama dans Docker.   docker compose --profile ia up --build
+  # (avec OLLAMA_URL=http://ollama:11434), puis : docker compose exec ollama ollama pull llama3
+  ollama:
+    image: ollama/ollama
+    profiles: ["ia"]
+    restart: unless-stopped
+    volumes:
+      - ollama-data:/root/.ollama
+
+volumes:
+  creditsim-data:
+  ollama-data:

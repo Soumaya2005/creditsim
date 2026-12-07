@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Nouvelle Demande - CreditSim</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #f4f7f6; }
+        .form-card { border: none; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+        .form-header { background: #1e3c72; color: white; border-radius: 15px 15px 0 0; padding: 20px; }
+        .form-control, .form-select { border-radius: 8px; padding: 10px 15px; border: 1px solid #ced4da; }
+        .form-control:focus, .form-select:focus { border-color: #2a5298; box-shadow: 0 0 0 0.25rem rgba(42, 82, 152, 0.25); }
+        .btn-submit { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); border: none; border-radius: 8px; padding: 12px; font-weight: 600; transition: 0.3s; }
+        .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(30, 60, 114, 0.3); }
+        .icon-section { color: #2a5298; margin-right: 8px; }
+    </style>
+</head>
+<body>
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card form-card">
+                <div class="form-header text-center">
+                    <h3 class="mb-0"><i class="bi bi-file-earmark-text me-2"></i>Demande de Crédit</h3>
+                    <p class="mb-0 text-white-50 mt-2">Remplissez ce formulaire pour simuler votre prêt</p>
+                </div>
+                <div class="card-body p-4">
+                    <div id="error" class="alert alert-danger d-none"></div>
+                    <form id="demandeForm">
+
+                        <h5 class="mb-3 border-bottom pb-2"><i class="bi bi-cash-coin icon-section"></i>Informations Financières</h5>
+                        <div class="row mb-4">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Montant du prêt (DH)</label>
+                                <input type="number" name="montant" id="montant" class="form-control" placeholder="Ex: 50000" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Durée (en mois)</label>
+                                <input type="number" name="dureeMois" id="dureeMois" class="form-control" placeholder="Ex: 24" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Revenus mensuels (DH)</label>
+                                <input type="number" name="revenusMensuels" id="revenusMensuels" class="form-control" placeholder="Ex: 8000" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Charges mensuelles (DH)</label>
+                                <input type="number" name="chargesMensuelles" id="chargesMensuelles" class="form-control" placeholder="Ex: 500" required>
+                            </div>
+                        </div>
+
+                        <h5 class="mb-3 border-bottom pb-2"><i class="bi bi-person-badge icon-section"></i>Profil du Client</h5>
+                        <div class="row mb-4">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Âge</label>
+                                <input type="number" name="age" id="age" class="form-control" placeholder="Ex: 30" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Situation professionnelle</label>
+                                <select name="situationPro" id="situationPro" class="form-select" required>
+                                    <option value="" disabled selected>Choisir...</option>
+                                    <option value="CDI">CDI</option>
+                                    <option value="CDD">CDD</option>
+                                    <option value="Indépendant">Indépendant</option>
+                                    <option value="Sans emploi">Sans emploi</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-5">
+                            <button type="submit" id="submitBtn" class="btn btn-primary btn-submit text-white">
+                                <i class="bi bi-robot me-2"></i>Soumettre pour analyse IA
+                            </button>
+                            <a href="/client/dashboard.html" class="btn btn-light border">Annuler</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/js/app.js"></script>
+<script>
+    CreditSim.requireRole('CLIENT');
+
+    document.getElementById('demandeForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const f = e.target;
+        const btn = document.getElementById('submitBtn');
+        const box = document.getElementById('error');
+        box.classList.add('d-none');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Analyse IA en cours...';
+        try {
+            await CreditSim.api('/client/demandes', {
+                method: 'POST',
+                json: {
+                    montant: Number(f.montant.value),
+                    dureeMois: Number(f.dureeMois.value),
+                    revenusMensuels: Number(f.revenusMensuels.value),
+                    chargesMensuelles: Number(f.chargesMensuelles.value),
+                    age: Number(f.age.value),
+                    situationPro: f.situationPro.value
+                }
+            });
+            window.location.href = '/client/confirmation.html';
+        } catch (err) {
+            box.textContent = err.message;
+            box.classList.remove('d-none');
+            btn.disabled = false;
+            btn.innerHTML = '<i class="bi bi-robot me-2"></i>Soumettre pour analyse IA';
+        }
+    });
+</script>
+</body>
+</html>
