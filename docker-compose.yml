@@ -1,21 +1,44 @@
 # Lancement complet de CreditSim :   docker compose up --build
 # Puis ouvrir http://localhost:4200
+#
+# Développement sans Docker pour le backend : docker compose up -d db
+# (PostgreSQL est alors accessible sur localhost:5432), puis lancer le backend avec Maven.
 
 services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: creditsim
+      POSTGRES_USER: ${DB_USER:-creditsim}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-creditsim}
+    ports:
+      # Limité à ta machine (127.0.0.1) ; change DB_PORT si 5432 est déjà utilisé
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-creditsim} -d creditsim"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
   backend:
     build: ./backend
     image: creditsim-backend
     restart: unless-stopped
     environment:
-      # Console H2 désactivée dans le conteneur (elle serait accessible sans mot de passe)
-      SPRING_H2_CONSOLE_ENABLED: "false"
+      DB_URL: jdbc:postgresql://db:5432/creditsim
+      DB_USER: ${DB_USER:-creditsim}
+      DB_PASSWORD: ${DB_PASSWORD:-creditsim}
       # Ollama installé sur ta machine (Docker Desktop) ; voir le profil "ia" ci-dessous pour Ollama dans Docker
       OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
       OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3}
     extra_hosts:
       - "host.docker.internal:host-gateway"
-    volumes:
-      - creditsim-data:/app/data
+    depends_on:
+      db:
+        condition: service_healthy
     healthcheck:
       # Teste simplement que le port 8080 accepte les connexions
       test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/8080' || exit 1"]
@@ -44,5 +67,5 @@ services:
       - ollama-data:/root/.ollama
 
 volumes:
-  creditsim-data:
+  pgdata:
   ollama-data:

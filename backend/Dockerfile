@@ -13,14 +13,12 @@ RUN mvn -B -q package -DskipTests
 FROM eclipse-temurin:21-jre
 WORKDIR /app
 
-# Utilisateur non-root ; /app/data contiendra la base H2 (à monter dans un volume)
-RUN useradd --system --no-create-home creditsim && mkdir -p /app/data && chown creditsim /app/data
+# Utilisateur non-root
+RUN useradd --system --no-create-home creditsim
 USER creditsim
 
 COPY --from=build /app/target/*.jar app.jar
 
-ENV SPRING_DATASOURCE_URL="jdbc:h2:file:/app/data/creditsim_db;AUTO_SERVER=TRUE"
-VOLUME /app/data
 EXPOSE 8080
 
 ENTRYPOINT ["java", "-jar", "app.jar"]

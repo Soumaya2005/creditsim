@@ -44,7 +44,7 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
                         // /error : sans cela, les erreurs (409, 404...) levées par les contrôleurs deviendraient des 401 pour un visiteur non connecté
-                        .requestMatchers("/api/auth/register", "/api/auth/login", "/error", "/h2-console/**").permitAll()
+                        .requestMatchers("/api/auth/register", "/api/auth/login", "/error").permitAll()
                         .requestMatchers("/api/client/**").hasRole("CLIENT")
                         .requestMatchers("/api/gestionnaire/**").hasRole("GESTIONNAIRE")
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
@@ -66,8 +66,6 @@ public class SecurityConfig {
                         .permitAll()
                 )
                 .authenticationProvider(authenticationProvider()); // Lien critique
-
-        http.headers(headers -> headers.frameOptions(frame -> frame.disable()));
 
         return http.build();
     }

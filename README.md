@@ -45,7 +45,7 @@ Ouvrir http://localhost:4200. Comptes créés au démarrage :
 | Administrateur | `admin@creditsim.com` | `Admin1234!` |
 | Gestionnaire | `gestionnaire@creditsim.com` | `Gestion1234!` |
 
-Les clients s'inscrivent depuis la page d'inscription. La base H2 est conservée dans un volume Docker
+Les clients s'inscrivent depuis la page d'inscription. La base PostgreSQL est conservée dans un volume Docker
 (`docker compose down -v` la supprime). Arrêt : `docker compose down`.
 
 L'analyse IA utilise Ollama (modèle `llama3`). Par défaut le conteneur contacte l'Ollama installé sur ta machine
@@ -54,9 +54,12 @@ avec la variable `OLLAMA_URL=http://ollama:11434`, puis `docker compose exec oll
 
 ### Sans Docker (développement)
 
-Prérequis : JDK 21 (ou 17+), Node.js 18+.
+Prérequis : JDK 21 (ou 17+), Node.js 18+, Docker (pour la base de données).
 
 ```bash
+# Terminal 0 : base PostgreSQL sur localhost:5432
+docker compose up -d db
+
 # Terminal 1 : backend sur http://localhost:8080
 cd backend
 ./mvnw spring-boot:run        # Windows : mvnw.cmd spring-boot:run
@@ -85,7 +88,7 @@ Le pipeline `.github/workflows/ci.yml` s'exécute à chaque push et pull request
 | Langage | Java 21 |
 | Framework backend | Spring Boot (Spring Web, Spring Data JPA) |
 | Sécurité | Spring Security, JWT |
-| Base de données | MySQL ou PostgreSQL (à confirmer) |
+| Base de données | PostgreSQL |
 | Gestion de projet | Scrum, Jira |
 | Versionnement | Git, GitHub |
 | Documentation |  LaTeX |
